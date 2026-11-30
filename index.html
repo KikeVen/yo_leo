@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<!-- ¡Yo Leo! — Spanish reading game Phase 1.1 -->
+<!-- ¡Yo Leo! — Spanish reading game Phase 2.1 -->
 <!-- Layout: full-screen single-page app, screen-stack navigation -->
 <title>¡Yo Leo!</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap">
@@ -558,6 +558,190 @@ html, body {
 }
 .toggle input:checked ~ .toggle-thumb { transform: translateX(26px); }
 
+/* ─── PROGRESS SCREEN ───────────────────────────────────────── */
+#screen-progress {
+  background: linear-gradient(180deg, #F3E5F5 0%, #EDE7F6 100%);
+  justify-content: flex-start;
+}
+:root[data-theme="dark"] #screen-progress { background: linear-gradient(180deg, #1A0A2E 0%, #0D0D1F 100%); }
+
+.progress-header {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-block: 8px;
+  margin-bottom: 16px;
+}
+
+.progress-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.4rem, 5vw, 2rem);
+  color: #6A1B9A;
+  flex: 1;
+}
+
+/* Summary banner */
+.progress-summary {
+  width: 100%;
+  max-width: 480px;
+  background: var(--card-bg);
+  border-radius: var(--r-lg);
+  padding: 18px 20px;
+  box-shadow: 0 4px 12px var(--card-shadow);
+  margin-bottom: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  text-align: center;
+}
+
+.summary-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.summary-number {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 2rem;
+  color: var(--petal);
+  line-height: 1;
+}
+
+.summary-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-wrap: balance;
+}
+
+.summary-divider {
+  width: 1px;
+  background: var(--star-empty);
+  margin: 4px 0;
+  align-self: stretch;
+}
+
+/* Section label */
+.progress-section-label {
+  width: 100%;
+  max-width: 480px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.8rem;
+  color: var(--text-light);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  padding-left: 4px;
+}
+
+/* Phase journal cards */
+.progress-list {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 40px;
+}
+
+.progress-card {
+  background: var(--card-bg);
+  border-radius: var(--r-lg);
+  padding: 16px 18px;
+  box-shadow: 0 4px 12px var(--card-shadow);
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-height: 72px;
+  border-left: 5px solid var(--star-empty);
+  transition: border-color 0.3s;
+}
+
+.progress-card.tried   { border-left-color: var(--sun); }
+.progress-card.mastered { border-left-color: var(--grass); }
+
+.progress-card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+}
+
+.progress-card-body { flex: 1; min-width: 0; }
+
+.progress-card-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+
+.progress-card-stars {
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+
+.progress-dates {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.progress-date-row {
+  font-size: 0.75rem;
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.progress-date-row .date-label {
+  font-weight: 700;
+  color: var(--text-mid);
+  min-width: 72px;
+}
+
+.progress-card-locked {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-light);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+/* Parent note at bottom */
+.progress-parent-note {
+  width: 100%;
+  max-width: 480px;
+  background: rgba(106,27,154,0.08);
+  border-radius: var(--r-md);
+  padding: 14px 18px;
+  font-size: 0.8rem;
+  color: #6A1B9A;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
 /* ─── COMPANION HINT BUBBLE ──────────────────────────────────── */
 .hint-companion {
   position: fixed;
@@ -1059,6 +1243,9 @@ html, body {
     <button class="btn btn-secondary" id="btn-mapa" aria-label="Ver lecciones">
       <span class="btn-icon">🗺️</span> Mis lecciones
     </button>
+    <button class="btn btn-secondary" id="btn-progreso" aria-label="Ver mi progreso" style="background:linear-gradient(135deg,#F3E5F5,#EDE7F6);color:#6A1B9A;">
+      <span class="btn-icon">⭐</span> Mi progreso
+    </button>
     <button class="btn btn-sun" id="btn-amigo" aria-label="Elegir amigo">
       <span class="btn-icon" id="amigo-icon">🐝</span> Mi amigo
     </button>
@@ -1094,6 +1281,7 @@ html, body {
   <div class="map-header">
     <button class="btn-back" id="back-map" aria-label="Volver">◀</button>
     <h2 class="map-title">Mis lecciones</h2>
+    <button class="settings-btn" id="btn-progress-from-map" aria-label="Mi progreso" style="margin-left:0;">⭐</button>
     <button class="settings-btn" id="btn-settings-from-map" aria-label="Ajustes">⚙️</button>
   </div>
 
@@ -1162,7 +1350,46 @@ html, body {
   </div>
 
   <div style="margin-top:28px; color:var(--text-light); font-size:0.8rem; text-align:center;">
-    ¡Yo Leo! — Fase 1.1
+    ¡Yo Leo! — Fase 2.1
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SCREEN: PROGRESS
+═══════════════════════════════════════════════════════════════ -->
+<section id="screen-progress" class="screen" hidden aria-label="Mi progreso">
+  <div class="progress-header">
+    <button class="btn-back" id="back-progress" aria-label="Volver">◀</button>
+    <h2 class="progress-title">Mi progreso ⭐</h2>
+  </div>
+
+  <!-- Summary banner -->
+  <div class="progress-summary" id="progress-summary" role="region" aria-label="Resumen de progreso">
+    <div class="summary-stat">
+      <div class="summary-number" id="ps-stars">0</div>
+      <div class="summary-label">Estrellas</div>
+    </div>
+    <div class="summary-divider"></div>
+    <div class="summary-stat">
+      <div class="summary-number" id="ps-tried">0</div>
+      <div class="summary-label">Lecciones jugadas</div>
+    </div>
+    <div class="summary-divider"></div>
+    <div class="summary-stat">
+      <div class="summary-number" id="ps-mastered">0</div>
+      <div class="summary-label">¡Perfectas!</div>
+    </div>
+  </div>
+
+  <div class="progress-section-label">Diario de lecciones</div>
+
+  <div class="progress-list" id="progress-list" role="list">
+    <!-- Filled by JS -->
+  </div>
+
+  <div class="progress-parent-note">
+    🔒 Esta pantalla es para papá y mamá.<br>
+    Muestra el avance de tu pequeño lector.
   </div>
 </section>
 
@@ -1854,30 +2081,124 @@ const G3_ROUNDS = [
 ];
 
 /* ═══════════════════════════════════════════════════════════════
+   M LESSON DATA  (Phase 1)
+═══════════════════════════════════════════════════════════════ */
+const M_SYLLABLES = ['ma','me','mi','mo','mu'];
+
+// Intro cards shown in Game 1 (Conoce la M)
+const M_INTRO = [
+  { syl:'ma', image:'🍎', word:'manzana', meaning:'manzana' },
+  { syl:'me', image:'🍈', word:'melón',   meaning:'melón'   },
+  { syl:'mi', image:'🌽', word:'milpa',   meaning:'milpa'   },
+  { syl:'mo', image:'🎒', word:'mochila', meaning:'mochila' },
+  { syl:'mu', image:'🐄', word:'mugido',  meaning:'mugido'  },
+];
+
+// Game 2 — hear a word, tap the correct M-syllable
+const M_G2_ROUNDS = [
+  { word:'mamá',    image:'👩', syl:'ma', meaning:'mamá'    },
+  { word:'mesa',    image:'🪑', syl:'me', meaning:'mesa'    },
+  { word:'miel',    image:'🍯', syl:'mi', meaning:'miel'    },
+  { word:'mono',    image:'🐒', syl:'mo', meaning:'mono'    },
+  { word:'mula',    image:'🐴', syl:'mu', meaning:'mula'    },
+  { word:'mapa',    image:'🗺️', syl:'ma', meaning:'mapa'    },
+  { word:'meta',    image:'🏁', syl:'me', meaning:'meta'    },
+  { word:'mimo',    image:'🎭', syl:'mi', meaning:'mimo'    },
+  { word:'moto',    image:'🛵', syl:'mo', meaning:'moto'    },
+  { word:'muño',    image:'🪆', syl:'mu', meaning:'muñeco'  },
+];
+
+// Game 3 — Lee conmigo: tap syllables to build words with M
+const M_G3_ROUNDS = [
+  { syllables:['ma','má'],     image:'👩', meaning:'mamá'    },
+  { syllables:['me','sa'],     image:'🪑', meaning:'mesa'    },
+  { syllables:['mi','ma'],     image:'🎭', meaning:'mímica'  },
+  { syllables:['mo','no'],     image:'🐒', meaning:'mono'    },
+  { syllables:['mu','la'],     image:'🐴', meaning:'mula'    },
+  { syllables:['ma','pa'],     image:'🗺️', meaning:'mapa'    },
+  { syllables:['me','lo','co'],image:'😜', meaning:'meloco'  },
+  { syllables:['mo','to'],     image:'🛵', meaning:'moto'    },
+];
+
+/* ═══════════════════════════════════════════════════════════════
    LESSON STATE
 ═══════════════════════════════════════════════════════════════ */
-let activeGame = 0;      // 0,1,2
+let currentPhaseIdx = 0;  // which phase is currently open
+let activeGame = 0;       // 0,1,2
 let g1Idx = 0, g1Score = 0, g1Errors = 0, g1Rounds = [];
 let g2Idx = 0, g2Score = 0, g2Errors = 0, g2Rounds = [];
 let g3Idx = 0, g3SylIdx = 0, g3Done = new Set(), g3Rounds = [];
 
+// M-lesson specific state
+let mG2Idx = 0, mG2Errors = 0, mG2Rounds = [];
+let mG3Idx = 0, mG3Done = new Set(), mG3Rounds = [];
+let mIntroIdx = 0;
+
+const IMPLEMENTED_PHASES = new Set([0, 1]);
+
 function openLesson(phaseIdx) {
-  // Only vowels (phase 0) implemented in 1.2
-  if (phaseIdx !== 0) {
+  if (!IMPLEMENTED_PHASES.has(phaseIdx)) {
     showHint('Esta lección llega pronto 🌱', 2500);
     return;
   }
+
+  currentPhaseIdx = phaseIdx;
+
   // Record first try date
-  if (!state.phaseProgress[0]) state.phaseProgress[0] = { stars: 0, firstTried: new Date().toISOString(), mastered: null };
+  if (!state.phaseProgress[phaseIdx]) {
+    state.phaseProgress[phaseIdx] = { stars: 0, firstTried: new Date().toISOString(), mastered: null };
+  } else if (!state.phaseProgress[phaseIdx].firstTried) {
+    state.phaseProgress[phaseIdx].firstTried = new Date().toISOString();
+  }
   saveState();
 
+  // Reset all lesson state
   activeGame = 0;
-  g1Idx = 0; g1Score = 0; g1Errors = 0;
-  g2Idx = 0; g2Score = 0; g2Errors = 0;
-  g3Idx = 0; g3SylIdx = 0; g3Done = new Set();
+  g1Idx = 0; g1Score = 0; g1Errors = 0; g1Rounds = [];
+  g2Idx = 0; g2Score = 0; g2Errors = 0; g2Rounds = [];
+  g3Idx = 0; g3SylIdx = 0; g3Done = new Set(); g3Rounds = [];
+  mG2Idx = 0; mG2Errors = 0; mG2Rounds = [];
+  mG3Idx = 0; mG3Done = new Set(); mG3Rounds = [];
+  mIntroIdx = 0;
+
+  // Update lesson title
+  document.getElementById('lesson-title').textContent = PHASES[phaseIdx].name;
 
   showScreen('lesson');
   startGame(0);
+}
+
+function finishLesson(stars) {
+  // Save stars, maybe unlock next phase
+  const prev = state.phaseProgress[currentPhaseIdx] || {};
+  const newStars = Math.max(prev.stars || 0, stars);
+  state.phaseProgress[currentPhaseIdx] = {
+    ...prev,
+    stars: newStars,
+    mastered: newStars === 3 ? (prev.mastered || new Date().toISOString()) : prev.mastered
+  };
+
+  // Auto-unlock next phase if earned ≥1 star and not parent-locked
+  const nextPhase = currentPhaseIdx + 1;
+  if (stars >= 1 && nextPhase < PHASES.length && !state.unlockedPhases.includes(nextPhase) && !state.parentLock) {
+    state.unlockedPhases.push(nextPhase);
+  }
+
+  saveState();
+
+  const titles = ['¡Perfecto! 🌟🌟🌟', '¡Muy bien! 🌟🌟', '¡Buen trabajo! 🌟'];
+  const subs = [
+    '¡Ya dominas esta lección!',
+    '¡Puedes practicar más para ganar más estrellas!',
+    '¡Sigue practicando, vas muy bien!'
+  ];
+  const idx = stars === 3 ? 0 : stars === 2 ? 1 : 2;
+
+  showFeedback(stars, titles[idx], subs[idx], () => {
+    showScreen('map', 'back');
+    buildPhaseTrack();
+  });
+  playWin();
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -1891,13 +2212,27 @@ function startGame(n) {
     d.classList.toggle('done', i < n);
   });
   // Show/hide game panels
-  document.getElementById('game-escucha').hidden = (n !== 0);
-  document.getElementById('game-completa').hidden = (n !== 1);
-  document.getElementById('game-lee').hidden      = (n !== 2);
+  // Phase 1 (M lesson): M1+M2 use game-escucha, M3 uses game-lee
+  if (currentPhaseIdx === 1) {
+    document.getElementById('game-escucha').hidden = (n === 2);
+    document.getElementById('game-completa').hidden = true;
+    document.getElementById('game-lee').hidden      = (n !== 2);
+  } else {
+    document.getElementById('game-escucha').hidden = (n !== 0);
+    document.getElementById('game-completa').hidden = (n !== 1);
+    document.getElementById('game-lee').hidden      = (n !== 2);
+  }
 
-  if (n === 0) initG1();
-  if (n === 1) initG2();
-  if (n === 2) initG3();
+  // Dispatch by phase
+  if (currentPhaseIdx === 0) {
+    if (n === 0) initG1();
+    if (n === 1) initG2();
+    if (n === 2) initG3();
+  } else if (currentPhaseIdx === 1) {
+    if (n === 0) initM1();
+    if (n === 1) initM2();
+    if (n === 2) initM3();
+  }
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -1986,9 +2321,17 @@ function finishGame1() {
 }
 
 document.getElementById('g1-play').addEventListener('click', () => {
-  const round = g1Rounds[g1Idx % g1Rounds.length];
-  if (round) speakSpanish(round.word);
   playTap();
+  if (currentPhaseIdx === 1 && activeGame === 1) {
+    const round = mG2Rounds[mG2Idx % mG2Rounds.length];
+    if (round) speakSpanish(round.word);
+  } else if (currentPhaseIdx === 1 && activeGame === 0) {
+    const item = M_INTRO[mIntroIdx];
+    if (item) speakSpanish(item.word);
+  } else {
+    const round = g1Rounds[g1Idx % g1Rounds.length];
+    if (round) speakSpanish(round.word);
+  }
 });
 
 document.getElementById('g1-hint-btn').addEventListener('click', () => {
@@ -2225,35 +2568,272 @@ function updateG3Nav() {
 
 document.getElementById('g3-next').addEventListener('click', () => {
   playTap();
-  const round = g3Rounds[g3Idx];
-  if (round) speakSpanish(round.meaning); // speak word on advance
-  g3Idx++;
-  renderG3Round();
+  if (currentPhaseIdx === 1) {
+    const round = mG3Rounds[mG3Idx];
+    if (round) speakSpanish(round.meaning);
+    mG3Idx++;
+    renderM3();
+  } else {
+    const round = g3Rounds[g3Idx];
+    if (round) speakSpanish(round.meaning);
+    g3Idx++;
+    renderG3Round();
+  }
 });
 
 document.getElementById('g3-prev').addEventListener('click', () => {
-  if (g3Idx > 0) { g3Idx--; renderG3Round(); }
+  if (currentPhaseIdx === 1) {
+    if (mG3Idx > 0) { mG3Idx--; renderM3(); }
+  } else {
+    if (g3Idx > 0) { g3Idx--; renderG3Round(); }
+  }
 });
 
 function finishGame3() {
-  // Stars based on overall session
   const totalErrors = g1Errors + g2Errors;
   const stars = totalErrors === 0 ? 3 : totalErrors <= 4 ? 2 : 1;
+  finishLesson(stars);
+}
 
-  // Save stars to state
-  const prev = state.phaseProgress[0] || {};
-  const newStars = Math.max(prev.stars || 0, stars);
-  state.phaseProgress[0] = { ...prev, stars: newStars, mastered: stars === 3 ? new Date().toISOString() : prev.mastered };
-  saveState();
+/* ═══════════════════════════════════════════════════════════════
+   M LESSON — GAME 1: Conoce la M (intro + tap syllables)
+═══════════════════════════════════════════════════════════════ */
+function initM1() {
+  mIntroIdx = 0;
+  renderM1();
+}
 
-  showFeedback(stars, stars === 3 ? '¡Perfecto! 🌟🌟🌟' : stars === 2 ? '¡Muy bien! 🌟🌟' : '¡Buen trabajo! 🌟',
-    stars === 3 ? '¡Ya conoces todas las vocales!' : '¡Puedes practicar más para ganar más estrellas!',
-    () => {
-      showScreen('map', 'back');
-      buildPhaseTrack();
+function renderM1() {
+  // We reuse the game-escucha panel but put intro content in it
+  const item = M_INTRO[mIntroIdx];
+
+  // Vowel banner → show all 5 M-syllables as reference chips
+  const row = document.getElementById('vowel-ref-row');
+  row.innerHTML = '';
+  M_SYLLABLES.forEach(syl => {
+    const btn = document.createElement('button');
+    btn.className = 'vowel-ref';
+    btn.style.width = '58px';
+    btn.style.fontSize = '1.3rem';
+    btn.textContent = syl;
+    btn.setAttribute('aria-label', `Sílaba ${syl}`);
+    btn.addEventListener('click', () => {
+      btn.classList.add('highlight');
+      speakSpanish(syl);
+      setTimeout(() => btn.classList.remove('highlight'), 500);
+    });
+    row.appendChild(btn);
+  });
+  document.querySelector('.vowel-banner-title').textContent = 'Las sílabas de la M';
+
+  // Prompt card → show current syllable big + example word
+  document.getElementById('g1-image').textContent = item.image;
+  document.getElementById('g1-word').textContent  = item.word;
+  document.querySelector('.prompt-label').textContent = `Sílaba: ${item.syl.toUpperCase()}`;
+
+  // Auto-speak the syllable then the word
+  setTimeout(() => {
+    speakSpanish(item.syl);
+    setTimeout(() => speakSpanish(item.word), 700);
+  }, 300);
+
+  // Answer grid → show just the current syllable large, then "Siguiente"
+  const grid = document.getElementById('g1-answers');
+  grid.innerHTML = '';
+  // Show all 5 syllables; tap the highlighted one to confirm, tap others to hear
+  M_SYLLABLES.forEach(syl => {
+    const btn = document.createElement('button');
+    btn.className = 'answer-btn';
+    btn.style.fontSize = '1.2rem';
+    btn.textContent = syl;
+    btn.setAttribute('aria-label', `Sílaba ${syl}`);
+    btn.addEventListener('click', () => {
+      playTap();
+      speakSpanish(syl);
+      if (syl === item.syl) {
+        btn.classList.add('correct');
+        setTimeout(() => advanceM1(), 600);
+      } else {
+        btn.classList.add('wrong');
+        setTimeout(() => btn.classList.remove('wrong'), 500);
+      }
+    });
+    grid.appendChild(btn);
+  });
+
+  // Hint btn — speak the syllable
+  document.getElementById('g1-hint-btn').onclick = () => {
+    showHint(`Di: ${item.syl.toUpperCase()} 👆`, 2500);
+    speakSpanish(item.syl);
+  };
+}
+
+function advanceM1() {
+  mIntroIdx++;
+  if (mIntroIdx >= M_INTRO.length) {
+    // All 5 intro cards done → go to game 2
+    startGame(1);
+  } else {
+    renderM1();
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   M LESSON — GAME 2: Escucha y toca (hear word → tap syllable)
+═══════════════════════════════════════════════════════════════ */
+function initM2() {
+  mG2Rounds = [...M_G2_ROUNDS].sort(() => Math.random() - 0.5);
+  mG2Idx = 0;
+  mG2Errors = 0;
+  // Restore prompt label
+  document.querySelector('.prompt-label').textContent = '¿Cuál sílaba escuchas?';
+  document.querySelector('.vowel-banner-title').textContent = 'Las sílabas de la M';
+  renderM2();
+}
+
+function renderM2() {
+  if (mG2Idx >= 10) { finishM2(); return; }
+  const round = mG2Rounds[mG2Idx % mG2Rounds.length];
+
+  document.getElementById('g1-image').textContent = round.image;
+  document.getElementById('g1-word').textContent  = round.word;
+
+  setTimeout(() => speakSpanish(round.word), 300);
+
+  // 5 syllable buttons
+  const grid = document.getElementById('g1-answers');
+  grid.innerHTML = '';
+  const shuffled = [...M_SYLLABLES].sort(() => Math.random() - 0.5);
+  shuffled.forEach(syl => {
+    const btn = document.createElement('button');
+    btn.className = 'answer-btn';
+    btn.style.fontSize = '1.2rem';
+    btn.textContent = syl;
+    btn.setAttribute('aria-label', `Sílaba ${syl}`);
+    btn.addEventListener('click', () => handleM2Answer(syl, round.syl, btn));
+    grid.appendChild(btn);
+  });
+
+  document.getElementById('g1-hint-btn').onclick = () => {
+    showHint(`La sílaba que empieza es: ${round.syl.toUpperCase()} 👆`, 3000);
+    speakSpanish(round.syl);
+  };
+}
+
+function handleM2Answer(chosen, correct, btn) {
+  document.querySelectorAll('#g1-answers .answer-btn').forEach(b => b.style.pointerEvents = 'none');
+  if (chosen === correct) {
+    btn.classList.add('correct');
+    playSuccess();
+    setTimeout(() => { mG2Idx++; renderM2(); }, 900);
+  } else {
+    btn.classList.add('wrong');
+    playWrong();
+    mG2Errors++;
+    document.querySelectorAll('#g1-answers .answer-btn').forEach(b => {
+      if (b.textContent === correct) b.classList.add('correct');
+    });
+    setTimeout(() => { mG2Idx++; renderM2(); }, 1200);
+  }
+}
+
+function finishM2() {
+  const stars = mG2Errors === 0 ? 3 : mG2Errors <= 3 ? 2 : 1;
+  showFeedback(stars, '¡Escuchaste las sílabas!', 'Ahora vamos a leer palabras', () => startGame(2));
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   M LESSON — GAME 3: Lee conmigo (tap syllables to build words)
+═══════════════════════════════════════════════════════════════ */
+function initM3() {
+  mG3Rounds = [...M_G3_ROUNDS].sort(() => Math.random() - 0.5);
+  mG3Idx = 0;
+  mG3Done = new Set();
+  renderM3();
+}
+
+function renderM3() {
+  if (mG3Idx >= mG3Rounds.length) { finishM3(); return; }
+  const round = mG3Rounds[mG3Idx];
+
+  document.getElementById('g3-image').textContent   = round.image;
+  document.getElementById('g3-meaning').textContent = round.meaning;
+
+  // Build reading word with colored syllable spans
+  // M is new (pink), vowels are known (dark) — but entire syllable is pink since M is new
+  const wordEl = document.getElementById('g3-word');
+  wordEl.innerHTML = '';
+  round.syllables.forEach((syl, i) => {
+    const span = document.createElement('span');
+    span.className = 'reading-syl';
+    span.dataset.i = i;
+    // Color: M-syllables are pink (new), pure-vowel syllables are dark (known)
+    const hasCons = syl.split('').some(ch => !VOWELS.includes(ch.toLowerCase()));
+    span.innerHTML = syl.split('').map(ch => {
+      if (!VOWELS.includes(ch.toLowerCase())) return `<span class="syl-new">${ch}</span>`;
+      return `<span class="${hasCons ? 'syl-new' : 'syl-known'}">${ch}</span>`;
+    }).join('');
+    span.addEventListener('click', () => tapM3Syllable(i));
+    wordEl.appendChild(span);
+
+    if (i < round.syllables.length - 1) {
+      const dot = document.createElement('span');
+      dot.style.cssText = 'color:var(--text-light);font-size:0.6em;margin:0 2px;';
+      dot.textContent = '·';
+      wordEl.appendChild(dot);
     }
-  );
-  playWin();
+  });
+
+  // Syllable chips
+  const track = document.getElementById('g3-syltrack');
+  track.innerHTML = '';
+  round.syllables.forEach((syl, i) => {
+    const chip = document.createElement('button');
+    chip.className = 'syl-chip';
+    chip.id = `g3-chip-${i}`;
+    chip.textContent = syl;
+    chip.setAttribute('aria-label', `Sílaba ${syl}`);
+    chip.addEventListener('click', () => tapM3Syllable(i));
+    track.appendChild(chip);
+  });
+
+  updateM3Nav();
+}
+
+function tapM3Syllable(i) {
+  const round = mG3Rounds[mG3Idx];
+  if (!round) return;
+  playTap();
+  speakSpanish(round.syllables[i]);
+  mG3Done.add(`${mG3Idx}-${i}`);
+
+  document.querySelectorAll('.reading-syl').forEach((s,j) => {
+    s.classList.toggle('active', j === i);
+  });
+  const chip = document.getElementById(`g3-chip-${i}`);
+  if (chip) {
+    chip.classList.add('tapped');
+    setTimeout(() => chip.classList.remove('tapped'), 500);
+  }
+
+  const allTapped = round.syllables.every((_,j) => mG3Done.has(`${mG3Idx}-${j}`));
+  if (allTapped) setTimeout(() => speakSpanish(round.meaning), 400);
+
+  updateM3Nav();
+}
+
+function updateM3Nav() {
+  const round = mG3Rounds[mG3Idx];
+  if (!round) return;
+  const allTapped = round.syllables.every((_,j) => mG3Done.has(`${mG3Idx}-${j}`));
+  const nextBtn = document.getElementById('g3-next');
+  nextBtn.textContent = mG3Idx >= mG3Rounds.length - 1 ? '¡Terminar! 🌟' : 'Siguiente ▶';
+  nextBtn.style.opacity = allTapped ? '1' : '0.6';
+}
+
+function finishM3() {
+  const stars = mG2Errors === 0 ? 3 : mG2Errors <= 3 ? 2 : 1;
+  finishLesson(stars);
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -2280,6 +2860,110 @@ document.getElementById('back-lesson').addEventListener('click', () => {
   document.getElementById('feedback-overlay').hidden = true;
   showScreen('map', 'back');
   buildPhaseTrack();
+});
+
+/* ═══════════════════════════════════════════════════════════════
+   PROGRESS SCREEN
+═══════════════════════════════════════════════════════════════ */
+
+function formatDate(isoString) {
+  if (!isoString) return null;
+  try {
+    const d = new Date(isoString);
+    // Format as DD/MM/YYYY — readable for Spanish-speaking parents
+    return d.toLocaleDateString('es', { day:'2-digit', month:'2-digit', year:'numeric' });
+  } catch(e) { return null; }
+}
+
+function buildProgressScreen() {
+  // ── Summary stats ──
+  let totalStars = 0, triedCount = 0, masteredCount = 0;
+  PHASES.forEach((_, i) => {
+    const p = state.phaseProgress[i];
+    if (!p) return;
+    if (p.firstTried) triedCount++;
+    if (p.mastered)   masteredCount++;
+    totalStars += (p.stars || 0);
+  });
+
+  document.getElementById('ps-stars').textContent    = totalStars;
+  document.getElementById('ps-tried').textContent    = triedCount;
+  document.getElementById('ps-mastered').textContent = masteredCount;
+
+  // ── Phase journal cards ──
+  const list = document.getElementById('progress-list');
+  list.innerHTML = '';
+
+  PHASES.forEach((phase, i) => {
+    const p     = state.phaseProgress[i] || null;
+    const tried = p && p.firstTried;
+    const mastered = p && p.mastered;
+    const stars = p ? (p.stars || 0) : 0;
+    const unlocked = state.unlockedPhases.includes(i);
+
+    const card = document.createElement('div');
+    card.setAttribute('role', 'listitem');
+    card.className = 'progress-card' +
+      (mastered ? ' mastered' : tried ? ' tried' : '');
+
+    // Icon background matches phase color
+    const phaseColors = ['#FFF9C4','#FCE4EC','#E8F5E9','#FFF3E0','#E3F2FD','#F3E5F5','#E0F7FA'];
+
+    // Stars string
+    const starStr = '★'.repeat(stars) + '☆'.repeat(3 - stars);
+
+    // Date rows
+    let datesHTML = '';
+    if (tried) {
+      const triedFmt    = formatDate(p.firstTried);
+      const masteredFmt = formatDate(p.mastered);
+      datesHTML = `
+        <div class="progress-dates">
+          <div class="progress-date-row">
+            <span class="date-label">Primer intento:</span>
+            <span>${triedFmt}</span>
+          </div>
+          ${masteredFmt ? `
+          <div class="progress-date-row">
+            <span class="date-label">¡Perfecto! 🌟</span>
+            <span>${masteredFmt}</span>
+          </div>` : ''}
+        </div>`;
+    } else if (!unlocked) {
+      datesHTML = `<div class="progress-card-locked">🔒 Lección bloqueada</div>`;
+    } else {
+      datesHTML = `<div class="progress-card-locked" style="color:var(--grass);">✅ Desbloqueada — ¡aún no jugada!</div>`;
+    }
+
+    card.innerHTML = `
+      <div class="progress-card-icon" style="background:${phaseColors[i]}">${phase.icon}</div>
+      <div class="progress-card-body">
+        <div class="progress-card-name">${phase.name}</div>
+        ${tried ? `<div class="progress-card-stars" aria-label="${stars} de 3 estrellas">${starStr}</div>` : ''}
+        ${datesHTML}
+      </div>
+    `;
+
+    list.appendChild(card);
+  });
+}
+
+// Nav: home → progress
+document.getElementById('btn-progreso').addEventListener('click', () => {
+  buildProgressScreen();
+  showScreen('progress');
+});
+
+// Nav: map header → progress
+document.getElementById('btn-progress-from-map').addEventListener('click', () => {
+  buildProgressScreen();
+  showScreen('progress');
+});
+
+// Nav: back from progress
+document.getElementById('back-progress').addEventListener('click', () => {
+  // Go back to wherever we came from — simplest is home
+  showScreen('home', 'back');
 });
 
 /* ═══════════════════════════════════════════════════════════════
