@@ -366,7 +366,8 @@ html, body {
   background: var(--white);
   border: none;
   border-radius: 50%;
-  font-size: 1.6rem;
+  font-size: 1.4rem;
+  color: var(--text);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1260,7 +1261,7 @@ html, body {
      SCREEN: COMPANION PICKER
 ═══════════════════════════════════════════════════════════════ -->
 <section id="screen-companion" class="screen" hidden aria-label="Elige tu amigo">
-  <button class="btn-back" id="back-companion" aria-label="Volver">◀</button>
+  <button class="btn-back" id="back-companion" aria-label="Volver">&lt;</button>
   <h2 class="picker-title">¡Elige tu amigo!</h2>
   <p class="picker-sub">Te ayudará cuando lo necesites 🌸</p>
 
@@ -1280,7 +1281,7 @@ html, body {
 ═══════════════════════════════════════════════════════════════ -->
 <section id="screen-map" class="screen" hidden aria-label="Mapa de lecciones">
   <div class="map-header">
-    <button class="btn-back" id="back-map" aria-label="Volver">◀</button>
+    <button class="btn-back" id="back-map" aria-label="Volver">&lt;</button>
     <h2 class="map-title">Mis lecciones</h2>
     <button class="settings-btn" id="btn-progress-from-map" aria-label="Mi progreso" style="margin-left:0;">⭐</button>
     <button class="settings-btn" id="btn-settings-from-map" aria-label="Ajustes">⚙️</button>
@@ -1296,7 +1297,7 @@ html, body {
 ═══════════════════════════════════════════════════════════════ -->
 <section id="screen-settings" class="screen" hidden aria-label="Ajustes">
   <div style="width:100%;max-width:440px;display:flex;align-items:center;gap:12px;margin-top:16px;">
-    <button class="btn-back" id="back-settings" aria-label="Volver">◀</button>
+    <button class="btn-back" id="back-settings" aria-label="Volver">&lt;</button>
     <h2 class="settings-title" style="margin:0;flex:1;">Ajustes</h2>
   </div>
 
@@ -1351,7 +1352,7 @@ html, body {
   </div>
 
   <div style="margin-top:28px; color:var(--text-light); font-size:0.8rem; text-align:center;">
-    ¡Yo Leo! — Fase 2.2
+    ¡Yo Leo! — Fase 2.3
   </div>
 </section>
 
@@ -1360,7 +1361,7 @@ html, body {
 ═══════════════════════════════════════════════════════════════ -->
 <section id="screen-progress" class="screen" hidden aria-label="Mi progreso">
   <div class="progress-header">
-    <button class="btn-back" id="back-progress" aria-label="Volver">◀</button>
+    <button class="btn-back" id="back-progress" aria-label="Volver">&lt;</button>
     <h2 class="progress-title">Mi progreso ⭐</h2>
   </div>
 
@@ -1399,7 +1400,7 @@ html, body {
 ═══════════════════════════════════════════════════════════════ -->
 <section id="screen-lesson" class="screen" hidden aria-label="Lección: Las vocales">
   <div class="lesson-header">
-    <button class="btn-back" id="back-lesson" aria-label="Volver">◀</button>
+    <button class="btn-back" id="back-lesson" aria-label="Volver">&lt;</button>
     <h2 class="lesson-title" id="lesson-title">Las vocales</h2>
     <div class="game-dots" id="game-dots" aria-label="Progreso del juego">
       <div class="gdot active" data-g="0"></div>
@@ -1462,7 +1463,7 @@ html, body {
     </div>
     <div class="syl-track" id="g3-syltrack" role="group" aria-label="Sílabas para tocar"></div>
     <div class="game-nav">
-      <button class="btn btn-secondary" id="g3-prev">◀ Anterior</button>
+      <button class="btn btn-secondary" id="g3-prev">>◀ Anterior<#8592; Anterior</button>
       <button class="btn btn-primary" id="g3-next">Siguiente ▶</button>
     </div>
   </div>
@@ -2170,6 +2171,72 @@ let pG2Idx = 0, pG2Errors = 0, pG2Rounds = [];
 let pG3Idx = 0, pG3Done = new Set(), pG3Rounds = [];
 
 /* ═══════════════════════════════════════════════════════════════
+   T, L, S LESSON DATA  (phase 3)
+   Each consonant gets its own intro card then Game 2 mixes all three.
+   Game 3 (Lee conmigo) uses words built from M + P + T + L + S.
+═══════════════════════════════════════════════════════════════ */
+const TLS_SYLLABLES = ['ta','te','ti','to','tu','la','le','li','lo','lu','sa','se','si','so','su'];
+
+// 5 intro cards — one per consonant family (T, L, S each get their own vowel drill)
+const TLS_INTRO = [
+  { syl:'ta', image:'🥁', word:'tambor',  consonant:'T' },
+  { syl:'te', image:'☕', word:'tela',    consonant:'T' },
+  { syl:'ti', image:'✂️', word:'tijeras', consonant:'T' },
+  { syl:'to', image:'🍅', word:'tomate',  consonant:'T' },
+  { syl:'tu', image:'🦈', word:'tubo',    consonant:'T' },
+  { syl:'la', image:'🥛', word:'lata',    consonant:'L' },
+  { syl:'le', image:'🦁', word:'león',    consonant:'L' },
+  { syl:'li', image:'📒', word:'libro',   consonant:'L' },
+  { syl:'lo', image:'🐺', word:'lobo',    consonant:'L' },
+  { syl:'lu', image:'🌙', word:'luna',    consonant:'L' },
+  { syl:'sa', image:'🧂', word:'sal',     consonant:'S' },
+  { syl:'se', image:'🌱', word:'semilla', consonant:'S' },
+  { syl:'si', image:'🪑', word:'silla',   consonant:'S' },
+  { syl:'so', image:'☀️', word:'sol',     consonant:'S' },
+  { syl:'su', image:'🧃', word:'sumo',    consonant:'S' },
+];
+
+// Game 2 — hear word → tap syllable (mixed T/L/S words)
+const TLS_G2_ROUNDS = [
+  { word:'tapa',   image:'🎩', syl:'ta' },
+  { word:'tela',   image:'🧵', syl:'te' },
+  { word:'tipo',   image:'👤', syl:'ti' },
+  { word:'topo',   image:'🐭', syl:'to' },
+  { word:'tubo',   image:'🔧', syl:'tu' },
+  { word:'lata',   image:'🥫', syl:'la' },
+  { word:'leche',  image:'🥛', syl:'le' },
+  { word:'lima',   image:'🍋', syl:'li' },
+  { word:'loma',   image:'⛰️', syl:'lo' },
+  { word:'luna',   image:'🌙', syl:'lu' },
+  { word:'sala',   image:'🛋️', syl:'sa' },
+  { word:'seta',   image:'🍄', syl:'se' },
+  { word:'silo',   image:'🏚️', syl:'si' },
+  { word:'soma',   image:'💊', syl:'so' },
+  { word:'sumo',   image:'🧃', syl:'su' },
+];
+
+// Game 3 — Lee conmigo: words using M + P + T + L + S
+const TLS_G3_ROUNDS = [
+  { syllables:['pa','ta'],       image:'🥔', meaning:'pata'   },
+  { syllables:['sa','la'],       image:'🛋️', meaning:'sala'   },
+  { syllables:['te','la'],       image:'🧵', meaning:'tela'   },
+  { syllables:['ma','le','ta'],  image:'🧳', meaning:'maleta' },
+  { syllables:['pa','lo'],       image:'🪵', meaning:'palo'   },
+  { syllables:['to','ma','te'],  image:'🍅', meaning:'tomate' },
+  { syllables:['la','ta'],       image:'🥫', meaning:'lata'   },
+  { syllables:['ma','má'],       image:'👩', meaning:'mamá'   },
+  { syllables:['pa','pa'],       image:'🥔', meaning:'papa'   },
+  { syllables:['so','pa'],       image:'🍲', meaning:'sopa'   },
+  { syllables:['me','sa'],       image:'🪑', meaning:'mesa'   },
+  { syllables:['sa','po'],       image:'🐸', meaning:'sapo'   },
+];
+
+// TLS lesson state
+let tlsIntroIdx = 0;
+let tlsG2Idx = 0, tlsG2Errors = 0, tlsG2Rounds = [];
+let tlsG3Idx = 0, tlsG3Done = new Set(), tlsG3Rounds = [];
+
+/* ═══════════════════════════════════════════════════════════════
    LESSON STATE
 ═══════════════════════════════════════════════════════════════ */
 let currentPhaseIdx = 0;  // which phase is currently open
@@ -2183,7 +2250,7 @@ let mG2Idx = 0, mG2Errors = 0, mG2Rounds = [];
 let mG3Idx = 0, mG3Done = new Set(), mG3Rounds = [];
 let mIntroIdx = 0;
 
-const IMPLEMENTED_PHASES = new Set([0, 1, 2]);
+const IMPLEMENTED_PHASES = new Set([0, 1, 2, 3]);
 
 function openLesson(phaseIdx) {
   if (!IMPLEMENTED_PHASES.has(phaseIdx)) {
@@ -2264,8 +2331,8 @@ function startGame(n) {
     d.classList.toggle('done', i < n);
   });
   // Show/hide game panels
-  // Phase 1 (M lesson) and Phase 2 (P lesson): games 0+1 use game-escucha, game 2 uses game-lee
-  if (currentPhaseIdx === 1 || currentPhaseIdx === 2) {
+  // Phase 1 (M), Phase 2 (P), Phase 3 (TLS): games 0+1 use game-escucha, game 2 uses game-lee
+  if (currentPhaseIdx === 1 || currentPhaseIdx === 2 || currentPhaseIdx === 3) {
     document.getElementById('game-escucha').hidden = (n === 2);
     document.getElementById('game-completa').hidden = true;
     document.getElementById('game-lee').hidden      = (n !== 2);
@@ -2288,6 +2355,10 @@ function startGame(n) {
     if (n === 0) initP1();
     if (n === 1) initP2();
     if (n === 2) initP3();
+  } else if (currentPhaseIdx === 3) {
+    if (n === 0) initTLS1();
+    if (n === 1) initTLS2();
+    if (n === 2) initTLS3();
   }
 }
 
@@ -2378,7 +2449,13 @@ function finishGame1() {
 
 document.getElementById('g1-play').addEventListener('click', () => {
   playTap();
-  if (currentPhaseIdx === 2 && activeGame === 1) {
+  if (currentPhaseIdx === 3 && activeGame === 1) {
+    const round = tlsG2Rounds[tlsG2Idx % tlsG2Rounds.length];
+    if (round) speakSpanish(round.word);
+  } else if (currentPhaseIdx === 3 && activeGame === 0) {
+    const item = TLS_INTRO[tlsIntroIdx];
+    if (item) speakSpanish(item.word);
+  } else if (currentPhaseIdx === 2 && activeGame === 1) {
     const round = pG2Rounds[pG2Idx % pG2Rounds.length];
     if (round) speakSpanish(round.word);
   } else if (currentPhaseIdx === 2 && activeGame === 0) {
@@ -2630,7 +2707,12 @@ function updateG3Nav() {
 
 document.getElementById('g3-next').addEventListener('click', () => {
   playTap();
-  if (currentPhaseIdx === 2) {
+  if (currentPhaseIdx === 3) {
+    const round = tlsG3Rounds[tlsG3Idx];
+    if (round) speakSpanish(round.meaning);
+    tlsG3Idx++;
+    renderTLS3();
+  } else if (currentPhaseIdx === 2) {
     const round = pG3Rounds[pG3Idx];
     if (round) speakSpanish(round.meaning);
     pG3Idx++;
@@ -2649,7 +2731,9 @@ document.getElementById('g3-next').addEventListener('click', () => {
 });
 
 document.getElementById('g3-prev').addEventListener('click', () => {
-  if (currentPhaseIdx === 2) {
+  if (currentPhaseIdx === 3) {
+    if (tlsG3Idx > 0) { tlsG3Idx--; renderTLS3(); }
+  } else if (currentPhaseIdx === 2) {
     if (pG3Idx > 0) { pG3Idx--; renderP3(); }
   } else if (currentPhaseIdx === 1) {
     if (mG3Idx > 0) { mG3Idx--; renderM3(); }
@@ -3283,6 +3367,260 @@ function updateP3Nav() {
 
 function finishP3() {
   const stars = pG2Errors === 0 ? 3 : pG2Errors <= 3 ? 2 : 1;
+  finishLesson(stars);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   T, L, S LESSON — GAME 1: Conoce T, L, S (intro cards)
+═══════════════════════════════════════════════════════════════ */
+function initTLS1() {
+  tlsIntroIdx = 0;
+  renderTLS1();
+}
+
+function renderTLS1() {
+  const item = TLS_INTRO[tlsIntroIdx];
+
+  // Reference row — show T, L, S syllable families as chips
+  const row = document.getElementById('vowel-ref-row');
+  row.innerHTML = '';
+  TLS_SYLLABLES.forEach(syl => {
+    const btn = document.createElement('button');
+    btn.className = 'vowel-ref';
+    btn.style.width = '48px';
+    btn.style.fontSize = '1.1rem';
+    // Color-code by consonant family
+    if (syl[0] === 't') { btn.style.background = '#26A69A'; btn.style.boxShadow = '0 3px 0 #00796B'; }
+    else if (syl[0] === 'l') { btn.style.background = '#FFA726'; btn.style.boxShadow = '0 3px 0 #E65100'; }
+    else { btn.style.background = '#7E57C2'; btn.style.boxShadow = '0 3px 0 #4527A0'; }
+    btn.textContent = syl;
+    btn.setAttribute('aria-label', `Sílaba ${syl}`);
+    btn.addEventListener('click', () => {
+      btn.classList.add('highlight');
+      speakSpanish(syl);
+      setTimeout(() => btn.classList.remove('highlight'), 500);
+    });
+    row.appendChild(btn);
+  });
+
+  document.querySelector('.vowel-banner-title').textContent = `Las sílabas de la ${item.consonant}`;
+  document.getElementById('g1-image').textContent = item.image;
+  document.getElementById('g1-word').textContent  = item.word;
+  document.querySelector('.prompt-label').textContent = `Sílaba: ${item.syl.toUpperCase()}`;
+
+  // Auto-speak syllable then word
+  setTimeout(() => speakSpanish(item.syl, () => speakSpanish(item.word)), 300);
+
+  // Answer grid — all 15 TLS syllables; tap correct one to advance
+  const grid = document.getElementById('g1-answers');
+  grid.innerHTML = '';
+  // Show only current consonant family (5 syllables) to keep it manageable
+  const family = TLS_SYLLABLES.filter(s => s[0] === item.syl[0]);
+  family.forEach(syl => {
+    const btn = document.createElement('button');
+    btn.className = 'answer-btn';
+    btn.style.fontSize = '1.2rem';
+    btn.textContent = syl;
+    btn.setAttribute('aria-label', `Sílaba ${syl}`);
+    btn.addEventListener('click', () => {
+      playTap();
+      if (syl === item.syl) {
+        btn.classList.add('correct');
+        speakSpanish(item.syl, () => speakSpanish(item.word, () => advanceTLS1()));
+      } else {
+        speakSpanish(syl);
+        btn.classList.add('wrong');
+        setTimeout(() => btn.classList.remove('wrong'), 500);
+      }
+    });
+    grid.appendChild(btn);
+  });
+
+  document.getElementById('g1-hint-btn').onclick = () => {
+    showHint(`Di: ${item.syl.toUpperCase()} 👆`, 2500);
+    speakSpanish(item.syl);
+  };
+}
+
+function advanceTLS1() {
+  tlsIntroIdx++;
+  if (tlsIntroIdx >= TLS_INTRO.length) {
+    startGame(1);
+  } else {
+    renderTLS1();
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   T, L, S LESSON — GAME 2: Escucha y toca (hear word → tap syllable)
+═══════════════════════════════════════════════════════════════ */
+function initTLS2() {
+  tlsG2Rounds = [...TLS_G2_ROUNDS].sort(() => Math.random() - 0.5);
+  tlsG2Idx    = 0;
+  tlsG2Errors = 0;
+  document.querySelector('.prompt-label').textContent = '¿Cuál sílaba escuchas?';
+  document.querySelector('.vowel-banner-title').textContent = 'Las sílabas de T, L y S';
+
+  // Keep reference row
+  const row = document.getElementById('vowel-ref-row');
+  row.innerHTML = '';
+  TLS_SYLLABLES.forEach(syl => {
+    const btn = document.createElement('button');
+    btn.className = 'vowel-ref';
+    btn.style.width = '48px';
+    btn.style.fontSize = '1.1rem';
+    if (syl[0] === 't') { btn.style.background = '#26A69A'; btn.style.boxShadow = '0 3px 0 #00796B'; }
+    else if (syl[0] === 'l') { btn.style.background = '#FFA726'; btn.style.boxShadow = '0 3px 0 #E65100'; }
+    else { btn.style.background = '#7E57C2'; btn.style.boxShadow = '0 3px 0 #4527A0'; }
+    btn.textContent = syl;
+    btn.setAttribute('aria-label', `Sílaba ${syl}`);
+    btn.addEventListener('click', () => { speakSpanish(syl); });
+    row.appendChild(btn);
+  });
+
+  renderTLS2();
+}
+
+function renderTLS2(autoSpeak = true) {
+  if (tlsG2Idx >= 15) { finishTLS2(); return; }
+  const round = tlsG2Rounds[tlsG2Idx % tlsG2Rounds.length];
+
+  document.getElementById('g1-image').textContent = round.image;
+  document.getElementById('g1-word').textContent  = round.word;
+
+  if (autoSpeak) setTimeout(() => speakSpanish(round.word), 300);
+
+  const grid = document.getElementById('g1-answers');
+  grid.innerHTML = '';
+  // Show only the consonant family of the correct answer (5 options)
+  const family = TLS_SYLLABLES.filter(s => s[0] === round.syl[0]);
+  const shuffled = [...family].sort(() => Math.random() - 0.5);
+  shuffled.forEach(syl => {
+    const btn = document.createElement('button');
+    btn.className = 'answer-btn';
+    btn.style.fontSize = '1.2rem';
+    btn.textContent = syl;
+    btn.setAttribute('aria-label', `Sílaba ${syl}`);
+    btn.addEventListener('click', () => handleTLS2Answer(syl, round.syl, btn));
+    grid.appendChild(btn);
+  });
+
+  document.getElementById('g1-hint-btn').onclick = () => {
+    showHint(`La sílaba que empieza es: ${round.syl.toUpperCase()} 👆`, 3000);
+    speakSpanish(round.syl);
+  };
+}
+
+function handleTLS2Answer(chosen, correct, btn) {
+  document.querySelectorAll('#g1-answers .answer-btn').forEach(b => b.style.pointerEvents = 'none');
+  const round = tlsG2Rounds[tlsG2Idx % tlsG2Rounds.length];
+  if (chosen === correct) {
+    btn.classList.add('correct');
+    playSuccess();
+    speakSpanish(round.word);
+    setTimeout(() => { tlsG2Idx++; renderTLS2(false); }, 1400);
+  } else {
+    btn.classList.add('wrong');
+    playWrong();
+    tlsG2Errors++;
+    document.querySelectorAll('#g1-answers .answer-btn').forEach(b => {
+      if (b.textContent === correct) b.classList.add('correct');
+    });
+    setTimeout(() => { tlsG2Idx++; renderTLS2(true); }, 1200);
+  }
+}
+
+function finishTLS2() {
+  const stars = tlsG2Errors === 0 ? 3 : tlsG2Errors <= 4 ? 2 : 1;
+  showFeedback(stars, '¡Escuchaste T, L y S!', 'Ahora vamos a leer palabras', () => startGame(2));
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   T, L, S LESSON — GAME 3: Lee conmigo (M+P+T+L+S words)
+═══════════════════════════════════════════════════════════════ */
+function initTLS3() {
+  tlsG3Rounds = [...TLS_G3_ROUNDS].sort(() => Math.random() - 0.5);
+  tlsG3Idx    = 0;
+  tlsG3Done   = new Set();
+  renderTLS3();
+}
+
+function renderTLS3() {
+  if (tlsG3Idx >= tlsG3Rounds.length) { finishTLS3(); return; }
+  const round = tlsG3Rounds[tlsG3Idx];
+
+  document.getElementById('g3-image').textContent   = round.image;
+  document.getElementById('g3-meaning').textContent = round.meaning;
+
+  // Build reading word with colored spans — T/L/S consonants = new (pink), vowels known
+  const wordEl = document.getElementById('g3-word');
+  wordEl.innerHTML = '';
+  round.syllables.forEach((syl, i) => {
+    const span = document.createElement('span');
+    span.className = 'reading-syl';
+    span.dataset.i = i;
+    const hasCons = syl.split('').some(ch => !VOWELS.includes(ch.toLowerCase()));
+    span.innerHTML = syl.split('').map(ch => {
+      if (!VOWELS.includes(ch.toLowerCase())) return `<span class="syl-new">${ch}</span>`;
+      return `<span class="${hasCons ? 'syl-new' : 'syl-known'}">${ch}</span>`;
+    }).join('');
+    span.addEventListener('click', () => tapTLS3Syllable(i));
+    wordEl.appendChild(span);
+    if (i < round.syllables.length - 1) {
+      const dot = document.createElement('span');
+      dot.style.cssText = 'color:var(--text-light);font-size:0.6em;margin:0 2px;';
+      dot.textContent = '·';
+      wordEl.appendChild(dot);
+    }
+  });
+
+  // Syllable tap chips
+  const track = document.getElementById('g3-syltrack');
+  track.innerHTML = '';
+  round.syllables.forEach((syl, i) => {
+    const chip = document.createElement('button');
+    chip.className = 'syl-chip';
+    chip.id = `g3-chip-${i}`;
+    chip.textContent = syl;
+    chip.setAttribute('aria-label', `Sílaba ${syl}`);
+    chip.addEventListener('click', () => tapTLS3Syllable(i));
+    track.appendChild(chip);
+  });
+
+  updateTLS3Nav();
+}
+
+function tapTLS3Syllable(i) {
+  const round = tlsG3Rounds[tlsG3Idx];
+  if (!round) return;
+  playTap();
+  speakSpanish(round.syllables[i]);
+  tlsG3Done.add(`${tlsG3Idx}-${i}`);
+
+  document.querySelectorAll('.reading-syl').forEach((s,j) => {
+    s.classList.toggle('active', j === i);
+    if (tlsG3Done.has(`${tlsG3Idx}-${j}`)) s.classList.add('tapped');
+  });
+  document.querySelectorAll('#g3-syltrack .syl-chip').forEach((c,j) => {
+    if (tlsG3Done.has(`${tlsG3Idx}-${j}`)) c.classList.add('done');
+  });
+
+  const allTapped = round.syllables.every((_,j) => tlsG3Done.has(`${tlsG3Idx}-${j}`));
+  if (allTapped) setTimeout(() => speakSpanish(round.meaning), 400);
+  updateTLS3Nav();
+}
+
+function updateTLS3Nav() {
+  const round = tlsG3Rounds[tlsG3Idx];
+  if (!round) return;
+  const allTapped = round.syllables.every((_,j) => tlsG3Done.has(`${tlsG3Idx}-${j}`));
+  const nextBtn = document.getElementById('g3-next');
+  nextBtn.textContent = tlsG3Idx >= tlsG3Rounds.length - 1 ? '¡Terminar! 🌟' : 'Siguiente ▶';
+  nextBtn.style.opacity = allTapped ? '1' : '0.6';
+}
+
+function finishTLS3() {
+  const stars = tlsG2Errors === 0 ? 3 : tlsG2Errors <= 4 ? 2 : 1;
   finishLesson(stars);
 }
 
