@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<!-- ¡Yo Leo! — Spanish reading game Phase 2.1 -->
+<!-- ¡Yo Leo! — Spanish reading game Phase 2.2 -->
 <!-- Layout: full-screen single-page app, screen-stack navigation -->
 <title>¡Yo Leo!</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap">
@@ -473,11 +473,12 @@ html, body {
 /* Phase color theming */
 .ph-0 .phase-icon { background: #FFF9C4; }
 .ph-1 .phase-icon { background: #FCE4EC; }
-.ph-2 .phase-icon { background: #E8F5E9; }
-.ph-3 .phase-icon { background: #FFF3E0; }
-.ph-4 .phase-icon { background: #E3F2FD; }
-.ph-5 .phase-icon { background: #F3E5F5; }
-.ph-6 .phase-icon { background: #E0F7FA; }
+.ph-2 .phase-icon { background: #F8BBD0; }
+.ph-3 .phase-icon { background: #E8F5E9; }
+.ph-4 .phase-icon { background: #FFF3E0; }
+.ph-5 .phase-icon { background: #E3F2FD; }
+.ph-6 .phase-icon { background: #F3E5F5; }
+.ph-7 .phase-icon { background: #E0F7FA; }
 
 /* ─── SETTINGS PANEL ─────────────────────────────────────────── */
 #screen-settings {
@@ -1350,7 +1351,7 @@ html, body {
   </div>
 
   <div style="margin-top:28px; color:var(--text-light); font-size:0.8rem; text-align:center;">
-    ¡Yo Leo! — Fase 2.1
+    ¡Yo Leo! — Fase 2.2
   </div>
 </section>
 
@@ -1670,12 +1671,14 @@ const COMPANIONS = {
 ═══════════════════════════════════════════════════════════════ */
 const PHASES = [
   { name: 'Las vocales',       desc: 'a · e · i · o · u',           icon: '🌸', color: '#FFF9C4' },
-  { name: 'M, P, T, L, S',    desc: 'ma · pa · ta · la · sa',       icon: '🌿', color: '#FCE4EC' },
-  { name: 'N, D, R, B/V, C/K', desc: 'na · da · ra · ba · ca',      icon: '🍀', color: '#E8F5E9' },
-  { name: 'CH, LL/Y, Z, Ñ',   desc: 'cha · lla · za · ña',          icon: '🌻', color: '#FFF3E0' },
-  { name: 'Grupos consonánticos', desc: 'pla · bra · tre · glo',     icon: '🌊', color: '#E3F2FD' },
-  { name: 'Diptongos',         desc: 'ia · ie · ua · ue',            icon: '🌈', color: '#F3E5F5' },
-  { name: '¡Leemos!',          desc: 'Palabras, frases y cuentos',   icon: '📖', color: '#E0F7FA' },
+  { name: 'La M',              desc: 'ma · me · mi · mo · mu',       icon: '🌿', color: '#FCE4EC' },
+  { name: 'La P',              desc: 'pa · pe · pi · po · pu',       icon: '🌺', color: '#F8BBD0' },
+  { name: 'T, L, S',          desc: 'ta · la · sa · te · le · se',   icon: '🍀', color: '#E8F5E9' },
+  { name: 'N, D, R, B/V, C/K', desc: 'na · da · ra · ba · ca',      icon: '🌾', color: '#FFF3E0' },
+  { name: 'CH, LL/Y, Z, Ñ',   desc: 'cha · lla · za · ña',          icon: '🌻', color: '#E3F2FD' },
+  { name: 'Grupos consonánticos', desc: 'pla · bra · tre · glo',     icon: '🌊', color: '#F3E5F5' },
+  { name: 'Diptongos',         desc: 'ia · ie · ua · ue',            icon: '🌈', color: '#E0F7FA' },
+  { name: '¡Leemos!',          desc: 'Palabras, frases y cuentos',   icon: '📖', color: '#FFF9C4' },
 ];
 
 /* ═══════════════════════════════════════════════════════════════
@@ -2013,13 +2016,11 @@ const VOWEL_FALLBACK = {
   'a': 'ah', 'e': 'eh', 'i': 'ee', 'o': 'oh', 'u': 'oo'
 };
 
-function speakSpanish(rawText) {
-  if (!state.sound || !window.speechSynthesis) return;
+function speakSpanish(rawText, onDone) {
+  if (!state.sound || !window.speechSynthesis) { if (onDone) onDone(); return; }
   try {
     speechSynthesis.cancel();
     const voice = getSpanishVoice();
-    // If we have a Spanish voice, use the text as-is (it will pronounce correctly).
-    // If not, substitute single vowels with English approximations so "a" isn't "ay".
     let text = rawText;
     if (!voice && VOWEL_FALLBACK[rawText.toLowerCase()]) {
       text = VOWEL_FALLBACK[rawText.toLowerCase()];
@@ -2033,8 +2034,9 @@ function speakSpanish(rawText) {
     }
     u.rate  = 0.70;
     u.pitch = 1.1;
+    if (onDone) u.onend = onDone;
     speechSynthesis.speak(u);
-  } catch(e) {}
+  } catch(e) { if (onDone) onDone(); }
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -2121,6 +2123,53 @@ const M_G3_ROUNDS = [
 ];
 
 /* ═══════════════════════════════════════════════════════════════
+   P LESSON DATA  (Phase 2)
+═══════════════════════════════════════════════════════════════ */
+const P_SYLLABLES = ['pa','pe','pi','po','pu'];
+
+// Game 1 (intro): one card per P-syllable
+const P_INTRO = [
+  { syl:'pa', image:'🦆', word:'pato',    meaning:'pato'    },
+  { syl:'pe', image:'🎸', word:'pepino',  meaning:'pepino'  },
+  { syl:'pi', image:'🌲', word:'pino',    meaning:'pino'    },
+  { syl:'po', image:'🐴', word:'potro',   meaning:'potro'   },
+  { syl:'pu', image:'🚪', word:'puerta',  meaning:'puerta'  },
+];
+
+// Game 2: hear word → tap correct P-syllable
+const P_G2_ROUNDS = [
+  { word:'pato',   image:'🦆', syl:'pa', meaning:'pato'    },
+  { word:'pera',   image:'🍐', syl:'pe', meaning:'pera'    },
+  { word:'pino',   image:'🌲', syl:'pi', meaning:'pino'    },
+  { word:'polo',   image:'🏒', syl:'po', meaning:'polo'    },
+  { word:'puma',   image:'🐆', syl:'pu', meaning:'puma'    },
+  { word:'palma',  image:'🌴', syl:'pa', meaning:'palma'   },
+  { word:'peso',   image:'⚖️', syl:'pe', meaning:'peso'    },
+  { word:'pipa',   image:'🎵', syl:'pi', meaning:'pipa'    },
+  { word:'pomo',   image:'🫙', syl:'po', meaning:'pomo'    },
+  { word:'pulpo',  image:'🐙', syl:'pu', meaning:'pulpo'   },
+];
+
+// Game 3: Lee conmigo — words using M + P together
+const P_G3_ROUNDS = [
+  { syllables:['pa','pa'],       image:'🥔', meaning:'papa'    },
+  { syllables:['ma','pa'],       image:'🗺️', meaning:'mapa'    },
+  { syllables:['pu','ma'],       image:'🐆', meaning:'puma'    },
+  { syllables:['pa','to'],       image:'🦆', meaning:'pato'    },
+  { syllables:['pi','pa'],       image:'🎵', meaning:'pipa'    },
+  { syllables:['po','mo'],       image:'🫙', meaning:'pomo'    },
+  { syllables:['pa','pa','má'],  image:'👩', meaning:'papamá'  },
+  { syllables:['pam','pa'],      image:'🌾', meaning:'pampa'   },
+  { syllables:['ma','má'],       image:'👩', meaning:'mamá'    },
+  { syllables:['mi','mo'],       image:'🎭', meaning:'mimo'    },
+];
+
+// P lesson state variables
+let pIntroIdx = 0;
+let pG2Idx = 0, pG2Errors = 0, pG2Rounds = [];
+let pG3Idx = 0, pG3Done = new Set(), pG3Rounds = [];
+
+/* ═══════════════════════════════════════════════════════════════
    LESSON STATE
 ═══════════════════════════════════════════════════════════════ */
 let currentPhaseIdx = 0;  // which phase is currently open
@@ -2134,7 +2183,7 @@ let mG2Idx = 0, mG2Errors = 0, mG2Rounds = [];
 let mG3Idx = 0, mG3Done = new Set(), mG3Rounds = [];
 let mIntroIdx = 0;
 
-const IMPLEMENTED_PHASES = new Set([0, 1]);
+const IMPLEMENTED_PHASES = new Set([0, 1, 2]);
 
 function openLesson(phaseIdx) {
   if (!IMPLEMENTED_PHASES.has(phaseIdx)) {
@@ -2160,6 +2209,9 @@ function openLesson(phaseIdx) {
   mG2Idx = 0; mG2Errors = 0; mG2Rounds = [];
   mG3Idx = 0; mG3Done = new Set(); mG3Rounds = [];
   mIntroIdx = 0;
+  pIntroIdx = 0;
+  pG2Idx = 0; pG2Errors = 0; pG2Rounds = [];
+  pG3Idx = 0; pG3Done = new Set(); pG3Rounds = [];
 
   // Update lesson title
   document.getElementById('lesson-title').textContent = PHASES[phaseIdx].name;
@@ -2212,8 +2264,8 @@ function startGame(n) {
     d.classList.toggle('done', i < n);
   });
   // Show/hide game panels
-  // Phase 1 (M lesson): M1+M2 use game-escucha, M3 uses game-lee
-  if (currentPhaseIdx === 1) {
+  // Phase 1 (M lesson) and Phase 2 (P lesson): games 0+1 use game-escucha, game 2 uses game-lee
+  if (currentPhaseIdx === 1 || currentPhaseIdx === 2) {
     document.getElementById('game-escucha').hidden = (n === 2);
     document.getElementById('game-completa').hidden = true;
     document.getElementById('game-lee').hidden      = (n !== 2);
@@ -2232,6 +2284,10 @@ function startGame(n) {
     if (n === 0) initM1();
     if (n === 1) initM2();
     if (n === 2) initM3();
+  } else if (currentPhaseIdx === 2) {
+    if (n === 0) initP1();
+    if (n === 1) initP2();
+    if (n === 2) initP3();
   }
 }
 
@@ -2322,7 +2378,13 @@ function finishGame1() {
 
 document.getElementById('g1-play').addEventListener('click', () => {
   playTap();
-  if (currentPhaseIdx === 1 && activeGame === 1) {
+  if (currentPhaseIdx === 2 && activeGame === 1) {
+    const round = pG2Rounds[pG2Idx % pG2Rounds.length];
+    if (round) speakSpanish(round.word);
+  } else if (currentPhaseIdx === 2 && activeGame === 0) {
+    const item = P_INTRO[pIntroIdx];
+    if (item) speakSpanish(item.word);
+  } else if (currentPhaseIdx === 1 && activeGame === 1) {
     const round = mG2Rounds[mG2Idx % mG2Rounds.length];
     if (round) speakSpanish(round.word);
   } else if (currentPhaseIdx === 1 && activeGame === 0) {
@@ -2568,7 +2630,12 @@ function updateG3Nav() {
 
 document.getElementById('g3-next').addEventListener('click', () => {
   playTap();
-  if (currentPhaseIdx === 1) {
+  if (currentPhaseIdx === 2) {
+    const round = pG3Rounds[pG3Idx];
+    if (round) speakSpanish(round.meaning);
+    pG3Idx++;
+    renderP3();
+  } else if (currentPhaseIdx === 1) {
     const round = mG3Rounds[mG3Idx];
     if (round) speakSpanish(round.meaning);
     mG3Idx++;
@@ -2582,7 +2649,9 @@ document.getElementById('g3-next').addEventListener('click', () => {
 });
 
 document.getElementById('g3-prev').addEventListener('click', () => {
-  if (currentPhaseIdx === 1) {
+  if (currentPhaseIdx === 2) {
+    if (pG3Idx > 0) { pG3Idx--; renderP3(); }
+  } else if (currentPhaseIdx === 1) {
     if (mG3Idx > 0) { mG3Idx--; renderM3(); }
   } else {
     if (g3Idx > 0) { g3Idx--; renderG3Round(); }
@@ -2631,11 +2700,8 @@ function renderM1() {
   document.getElementById('g1-word').textContent  = item.word;
   document.querySelector('.prompt-label').textContent = `Sílaba: ${item.syl.toUpperCase()}`;
 
-  // Auto-speak the syllable then the word
-  setTimeout(() => {
-    speakSpanish(item.syl);
-    setTimeout(() => speakSpanish(item.word), 700);
-  }, 300);
+  // Auto-speak the syllable then the word (chained via onend so they never overlap)
+  setTimeout(() => speakSpanish(item.syl, () => speakSpanish(item.word)), 300);
 
   // Answer grid → show just the current syllable large, then "Siguiente"
   const grid = document.getElementById('g1-answers');
@@ -2649,11 +2715,11 @@ function renderM1() {
     btn.setAttribute('aria-label', `Sílaba ${syl}`);
     btn.addEventListener('click', () => {
       playTap();
-      speakSpanish(syl);
       if (syl === item.syl) {
         btn.classList.add('correct');
-        setTimeout(() => advanceM1(), 600);
+        speakSpanish(item.syl, () => speakSpanish(item.word, () => advanceM1()));
       } else {
+        speakSpanish(syl);
         btn.classList.add('wrong');
         setTimeout(() => btn.classList.remove('wrong'), 500);
       }
@@ -2691,14 +2757,14 @@ function initM2() {
   renderM2();
 }
 
-function renderM2() {
+function renderM2(autoSpeak = true) {
   if (mG2Idx >= 10) { finishM2(); return; }
   const round = mG2Rounds[mG2Idx % mG2Rounds.length];
 
   document.getElementById('g1-image').textContent = round.image;
   document.getElementById('g1-word').textContent  = round.word;
 
-  setTimeout(() => speakSpanish(round.word), 300);
+  if (autoSpeak) setTimeout(() => speakSpanish(round.word), 300);
 
   // 5 syllable buttons
   const grid = document.getElementById('g1-answers');
@@ -2722,10 +2788,12 @@ function renderM2() {
 
 function handleM2Answer(chosen, correct, btn) {
   document.querySelectorAll('#g1-answers .answer-btn').forEach(b => b.style.pointerEvents = 'none');
+  const round = mG2Rounds[mG2Idx % mG2Rounds.length];
   if (chosen === correct) {
     btn.classList.add('correct');
     playSuccess();
-    setTimeout(() => { mG2Idx++; renderM2(); }, 900);
+    speakSpanish(round.word);
+    setTimeout(() => { mG2Idx++; renderM2(false); }, 1400);
   } else {
     btn.classList.add('wrong');
     playWrong();
@@ -2907,7 +2975,7 @@ function buildProgressScreen() {
       (mastered ? ' mastered' : tried ? ' tried' : '');
 
     // Icon background matches phase color
-    const phaseColors = ['#FFF9C4','#FCE4EC','#E8F5E9','#FFF3E0','#E3F2FD','#F3E5F5','#E0F7FA'];
+    const phaseColors = ['#FFF9C4','#FCE4EC','#F8BBD0','#E8F5E9','#FFF3E0','#E3F2FD','#F3E5F5','#E0F7FA','#FFF9C4'];
 
     // Stars string
     const starStr = '★'.repeat(stars) + '☆'.repeat(3 - stars);
@@ -2965,6 +3033,258 @@ document.getElementById('back-progress').addEventListener('click', () => {
   // Go back to wherever we came from — simplest is home
   showScreen('home', 'back');
 });
+
+/* ═══════════════════════════════════════════════════════════════
+   P LESSON — GAME 1: Conoce la P (intro + tap syllables)
+═══════════════════════════════════════════════════════════════ */
+function initP1() {
+  pIntroIdx = 0;
+  renderP1();
+}
+
+function renderP1() {
+  const item = P_INTRO[pIntroIdx];
+
+  // Reference row — P syllables
+  const row = document.getElementById('vowel-ref-row');
+  row.innerHTML = '';
+  P_SYLLABLES.forEach(syl => {
+    const btn = document.createElement('button');
+    btn.className = 'vowel-ref';
+    btn.style.width = '58px';
+    btn.style.fontSize = '1.3rem';
+    btn.textContent = syl;
+    btn.setAttribute('aria-label', `Sílaba ${syl}`);
+    btn.addEventListener('click', () => {
+      btn.classList.add('highlight');
+      speakSpanish(syl);
+      setTimeout(() => btn.classList.remove('highlight'), 500);
+    });
+    row.appendChild(btn);
+  });
+  document.querySelector('.vowel-banner-title').textContent = 'Las sílabas de la P';
+
+  // Prompt card
+  document.getElementById('g1-image').textContent = item.image;
+  document.getElementById('g1-word').textContent  = item.word;
+  document.querySelector('.prompt-label').textContent = `Sílaba: ${item.syl.toUpperCase()}`;
+
+  // Auto-speak syllable then word (chained via onend so they never overlap)
+  setTimeout(() => speakSpanish(item.syl, () => speakSpanish(item.word)), 300);
+
+  // Answer grid — all 5 P syllables; tap the right one to advance
+  const grid = document.getElementById('g1-answers');
+  grid.innerHTML = '';
+  P_SYLLABLES.forEach(syl => {
+    const btn = document.createElement('button');
+    btn.className = 'answer-btn';
+    btn.style.fontSize = '1.2rem';
+    btn.textContent = syl;
+    btn.setAttribute('aria-label', `Sílaba ${syl}`);
+    btn.addEventListener('click', () => {
+      playTap();
+      if (syl === item.syl) {
+        btn.classList.add('correct');
+        speakSpanish(item.syl, () => speakSpanish(item.word, () => advanceP1()));
+      } else {
+        speakSpanish(syl);
+        btn.classList.add('wrong');
+        setTimeout(() => btn.classList.remove('wrong'), 500);
+      }
+    });
+    grid.appendChild(btn);
+  });
+
+  document.getElementById('g1-hint-btn').onclick = () => {
+    showHint(`Di: ${item.syl.toUpperCase()} 👆`, 2500);
+    speakSpanish(item.syl);
+  };
+}
+
+function advanceP1() {
+  pIntroIdx++;
+  if (pIntroIdx >= P_INTRO.length) {
+    startGame(1);
+  } else {
+    renderP1();
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   P LESSON — GAME 2: Escucha y toca (hear word → tap P-syllable)
+═══════════════════════════════════════════════════════════════ */
+function initP2() {
+  pG2Rounds  = [...P_G2_ROUNDS].sort(() => Math.random() - 0.5);
+  pG2Idx     = 0;
+  pG2Errors  = 0;
+  document.querySelector('.prompt-label').textContent = '¿Cuál sílaba escuchas?';
+  document.querySelector('.vowel-banner-title').textContent = 'Las sílabas de la P';
+
+  // Keep reference row
+  const row = document.getElementById('vowel-ref-row');
+  row.innerHTML = '';
+  P_SYLLABLES.forEach(syl => {
+    const btn = document.createElement('button');
+    btn.className = 'vowel-ref';
+    btn.style.width = '58px';
+    btn.style.fontSize = '1.3rem';
+    btn.textContent = syl;
+    btn.setAttribute('aria-label', `Sílaba ${syl}`);
+    btn.addEventListener('click', () => {
+      btn.classList.add('highlight');
+      speakSpanish(syl);
+      setTimeout(() => btn.classList.remove('highlight'), 500);
+    });
+    row.appendChild(btn);
+  });
+
+  renderP2();
+}
+
+function renderP2(autoSpeak = true) {
+  if (pG2Idx >= 10) { finishP2(); return; }
+  const round = pG2Rounds[pG2Idx % pG2Rounds.length];
+
+  document.getElementById('g1-image').textContent = round.image;
+  document.getElementById('g1-word').textContent  = round.word;
+
+  if (autoSpeak) setTimeout(() => speakSpanish(round.word), 300);
+
+  const grid = document.getElementById('g1-answers');
+  grid.innerHTML = '';
+  const shuffled = [...P_SYLLABLES].sort(() => Math.random() - 0.5);
+  shuffled.forEach(syl => {
+    const btn = document.createElement('button');
+    btn.className = 'answer-btn';
+    btn.style.fontSize = '1.2rem';
+    btn.textContent = syl;
+    btn.setAttribute('aria-label', `Sílaba ${syl}`);
+    btn.addEventListener('click', () => handleP2Answer(syl, round.syl, btn));
+    grid.appendChild(btn);
+  });
+
+  document.getElementById('g1-hint-btn').onclick = () => {
+    showHint(`La sílaba que empieza es: ${round.syl.toUpperCase()} 👆`, 3000);
+    speakSpanish(round.syl);
+  };
+}
+
+function handleP2Answer(chosen, correct, btn) {
+  document.querySelectorAll('#g1-answers .answer-btn').forEach(b => b.style.pointerEvents = 'none');
+  const round = pG2Rounds[pG2Idx % pG2Rounds.length];
+  if (chosen === correct) {
+    btn.classList.add('correct');
+    playSuccess();
+    speakSpanish(round.word);
+    setTimeout(() => { pG2Idx++; renderP2(false); }, 1400);
+  } else {
+    btn.classList.add('wrong');
+    playWrong();
+    pG2Errors++;
+    document.querySelectorAll('#g1-answers .answer-btn').forEach(b => {
+      if (b.textContent === correct) b.classList.add('correct');
+    });
+    setTimeout(() => { pG2Idx++; renderP2(); }, 1200);
+  }
+}
+
+function finishP2() {
+  const stars = pG2Errors === 0 ? 3 : pG2Errors <= 3 ? 2 : 1;
+  showFeedback(stars, '¡Escuchaste las sílabas de la P!', 'Ahora vamos a leer palabras', () => startGame(2));
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   P LESSON — GAME 3: Lee conmigo (M+P combined words)
+═══════════════════════════════════════════════════════════════ */
+function initP3() {
+  pG3Rounds = [...P_G3_ROUNDS].sort(() => Math.random() - 0.5);
+  pG3Idx    = 0;
+  pG3Done   = new Set();
+  renderP3();
+}
+
+function renderP3() {
+  if (pG3Idx >= pG3Rounds.length) { finishP3(); return; }
+  const round = pG3Rounds[pG3Idx];
+
+  document.getElementById('g3-image').textContent   = round.image;
+  document.getElementById('g3-meaning').textContent = round.meaning;
+
+  // Build reading word with colored spans
+  // P and M consonants = new (pink); vowels with consonant = new; pure vowel = known
+  const wordEl = document.getElementById('g3-word');
+  wordEl.innerHTML = '';
+  round.syllables.forEach((syl, i) => {
+    const span = document.createElement('span');
+    span.className = 'reading-syl';
+    span.dataset.i = i;
+    const hasCons = syl.split('').some(ch => !VOWELS.includes(ch.toLowerCase()));
+    span.innerHTML = syl.split('').map(ch => {
+      if (!VOWELS.includes(ch.toLowerCase())) return `<span class="syl-new">${ch}</span>`;
+      return `<span class="${hasCons ? 'syl-new' : 'syl-known'}">${ch}</span>`;
+    }).join('');
+    span.addEventListener('click', () => tapP3Syllable(i));
+    wordEl.appendChild(span);
+
+    if (i < round.syllables.length - 1) {
+      const dot = document.createElement('span');
+      dot.style.cssText = 'color:var(--text-light);font-size:0.6em;margin:0 2px;';
+      dot.textContent = '·';
+      wordEl.appendChild(dot);
+    }
+  });
+
+  // Syllable chips
+  const track = document.getElementById('g3-syltrack');
+  track.innerHTML = '';
+  round.syllables.forEach((syl, i) => {
+    const chip = document.createElement('button');
+    chip.className = 'syl-chip';
+    chip.id = `g3-chip-${i}`;
+    chip.textContent = syl;
+    chip.setAttribute('aria-label', `Sílaba ${syl}`);
+    chip.addEventListener('click', () => tapP3Syllable(i));
+    track.appendChild(chip);
+  });
+
+  updateP3Nav();
+}
+
+function tapP3Syllable(i) {
+  const round = pG3Rounds[pG3Idx];
+  if (!round) return;
+  playTap();
+  speakSpanish(round.syllables[i]);
+  pG3Done.add(`${pG3Idx}-${i}`);
+
+  document.querySelectorAll('.reading-syl').forEach((s,j) => {
+    s.classList.toggle('active', j === i);
+  });
+  const chip = document.getElementById(`g3-chip-${i}`);
+  if (chip) {
+    chip.classList.add('tapped');
+    setTimeout(() => chip.classList.remove('tapped'), 500);
+  }
+
+  const allTapped = round.syllables.every((_,j) => pG3Done.has(`${pG3Idx}-${j}`));
+  if (allTapped) setTimeout(() => speakSpanish(round.meaning), 400);
+
+  updateP3Nav();
+}
+
+function updateP3Nav() {
+  const round = pG3Rounds[pG3Idx];
+  if (!round) return;
+  const allTapped = round.syllables.every((_,j) => pG3Done.has(`${pG3Idx}-${j}`));
+  const nextBtn = document.getElementById('g3-next');
+  nextBtn.textContent = pG3Idx >= pG3Rounds.length - 1 ? '¡Terminar! 🌟' : 'Siguiente ▶';
+  nextBtn.style.opacity = allTapped ? '1' : '0.6';
+}
+
+function finishP3() {
+  const stars = pG2Errors === 0 ? 3 : pG2Errors <= 3 ? 2 : 1;
+  finishLesson(stars);
+}
 
 /* ═══════════════════════════════════════════════════════════════
    BOOT
