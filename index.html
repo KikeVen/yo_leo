@@ -364,16 +364,18 @@ html, body {
   min-width: var(--touch);
   min-height: var(--touch);
   background: var(--white);
-  border: none;
+  border: 2px solid #CBD5E0;
   border-radius: 50%;
-  font-size: 1.4rem;
-  color: var(--text);
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #37474F;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   box-shadow: 0 3px 8px var(--card-shadow);
   flex-shrink: 0;
+  line-height: 1;
 }
 .btn-back:active { transform: scale(0.9); }
 
@@ -974,7 +976,8 @@ html, body {
 }
 .answer-btn:active { transform: translateY(3px) scale(0.97); box-shadow: 0 1px 0 #B0BEC5; }
 .answer-btn.correct {
-  background: #C8E6C9; border-color: var(--grass);
+  background: #2E7D32; border-color: #1B5E20;
+  color: white;
   animation: correct-pop 0.4s ease;
 }
 .answer-btn.wrong {
@@ -1261,7 +1264,7 @@ html, body {
      SCREEN: COMPANION PICKER
 ═══════════════════════════════════════════════════════════════ -->
 <section id="screen-companion" class="screen" hidden aria-label="Elige tu amigo">
-  <button class="btn-back" id="back-companion" aria-label="Volver">&lt;</button>
+  <button class="btn-back" id="back-companion" aria-label="Volver">>&lt;</button>#8592;</button>
   <h2 class="picker-title">¡Elige tu amigo!</h2>
   <p class="picker-sub">Te ayudará cuando lo necesites 🌸</p>
 
@@ -1281,7 +1284,7 @@ html, body {
 ═══════════════════════════════════════════════════════════════ -->
 <section id="screen-map" class="screen" hidden aria-label="Mapa de lecciones">
   <div class="map-header">
-    <button class="btn-back" id="back-map" aria-label="Volver">&lt;</button>
+    <button class="btn-back" id="back-map" aria-label="Volver">>&lt;</button>#8592;</button>
     <h2 class="map-title">Mis lecciones</h2>
     <button class="settings-btn" id="btn-progress-from-map" aria-label="Mi progreso" style="margin-left:0;">⭐</button>
     <button class="settings-btn" id="btn-settings-from-map" aria-label="Ajustes">⚙️</button>
@@ -1297,7 +1300,7 @@ html, body {
 ═══════════════════════════════════════════════════════════════ -->
 <section id="screen-settings" class="screen" hidden aria-label="Ajustes">
   <div style="width:100%;max-width:440px;display:flex;align-items:center;gap:12px;margin-top:16px;">
-    <button class="btn-back" id="back-settings" aria-label="Volver">&lt;</button>
+    <button class="btn-back" id="back-settings" aria-label="Volver">>&lt;</button>#8592;</button>
     <h2 class="settings-title" style="margin:0;flex:1;">Ajustes</h2>
   </div>
 
@@ -1361,7 +1364,7 @@ html, body {
 ═══════════════════════════════════════════════════════════════ -->
 <section id="screen-progress" class="screen" hidden aria-label="Mi progreso">
   <div class="progress-header">
-    <button class="btn-back" id="back-progress" aria-label="Volver">&lt;</button>
+    <button class="btn-back" id="back-progress" aria-label="Volver">>&lt;</button>#8592;</button>
     <h2 class="progress-title">Mi progreso ⭐</h2>
   </div>
 
@@ -1400,7 +1403,7 @@ html, body {
 ═══════════════════════════════════════════════════════════════ -->
 <section id="screen-lesson" class="screen" hidden aria-label="Lección: Las vocales">
   <div class="lesson-header">
-    <button class="btn-back" id="back-lesson" aria-label="Volver">&lt;</button>
+    <button class="btn-back" id="back-lesson" aria-label="Volver">>&lt;</button>#8592;</button>
     <h2 class="lesson-title" id="lesson-title">Las vocales</h2>
     <div class="game-dots" id="game-dots" aria-label="Progreso del juego">
       <div class="gdot active" data-g="0"></div>
